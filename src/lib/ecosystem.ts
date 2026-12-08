@@ -35,6 +35,8 @@ export interface EcosystemCategory {
  * MolCfg, MolLog, MolRec, and MolMCP stay installable and redirected, but they
  * are not listed: the public menu is the homepage's product surface.
  * MolExp was renamed to MolAb; `/molexp` still redirects to that repository.
+ * MolRs is the Rust core of MolPy and lives in the molpy repository; `/molrs`
+ * redirects there and it is not listed as a product of its own.
  *
  * Copy rules for `description`:
  *   - lead with the research task, under ~12 words
@@ -145,15 +147,6 @@ export const ecosystemCategories: EcosystemCategory[] = [
     title: "Infrastructure",
     blurb: "Support for working with research data.",
     items: [
-      {
-        title: "MolRs",
-        href: packageGithubHref("molrs"),
-        external: true,
-        role: "molecular data",
-        description: "Read and work with molecular structures and results",
-        color: PRODUCT_ACCENTS.molrs.chip.color,
-        bg: PRODUCT_ACCENTS.molrs.chip.bg,
-      },
       {
         title: "MolHub",
         href: packageGithubHref("molhub"),

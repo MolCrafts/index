@@ -34,7 +34,7 @@ The hero is always centred on the MolCrafts wordmark. Nothing on that screen may
 
 Market and method are different words on purpose. The market is materials R&D. The method is molecular computation. The page uses "materials" for who it serves and "molecular" for what the software does.
 
-Eight products appear on the homepage: MolPy, MolPack, MolVis, MolAb, MolNex, Atomiverse, MolQ and Tack. MolPy prepares models; MolPack generates initial configurations; MolVis supports inspection and editing; MolAb connects workflows, runs and findings; MolNex trains models; Atomiverse runs simulations; MolQ submits and tracks jobs; Tack helps people plan research and review findings with AI. This is a browsing order, not a required pipeline. MolRs, MolHub and MolRec support the product line.
+Eight products appear on the homepage: MolPy, MolPack, MolVis, MolAb, MolNex, Atomiverse, MolQ and Tack. MolPy prepares models; MolPack generates initial configurations; MolVis supports inspection and editing; MolAb connects workflows, runs and findings; MolNex trains models; Atomiverse runs simulations; MolQ submits and tracks jobs; Tack helps people plan research and review findings with AI. This is a browsing order, not a required pipeline. MolHub and MolRec support the product line.
 
 What a neighboring catalog could not copy, in three parts:
 
@@ -78,7 +78,7 @@ Shared color anchors live in `src/styles/brand-tokens.css` and are kept in sync 
 
 Approved copy: `src/lib/home/copy/`. Catalog: `src/lib/ecosystem.ts`. Sponsor acknowledgment is a homepage section fed by `src/lib/home/data.ts`.
 
-Do not invent customers, quotes, benchmarks, pricing, or license claims beyond the MIT license on this repo.
+Do not invent customers, quotes, benchmarks, pricing, or license claims beyond the BSD-3-Clause license on this repo.
 
 ## Product Principles
 

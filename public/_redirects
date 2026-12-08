@@ -1,9 +1,9 @@
 /molpy    https://github.com/MolCrafts/molpy    301
 /molpy/   https://github.com/MolCrafts/molpy    301
 /molpy/*  https://github.com/MolCrafts/molpy    301
-/molrs    https://github.com/MolCrafts/molrs    301
-/molrs/   https://github.com/MolCrafts/molrs    301
-/molrs/*  https://github.com/MolCrafts/molrs    301
+/molrs    https://github.com/MolCrafts/molpy    301
+/molrs/   https://github.com/MolCrafts/molpy    301
+/molrs/*  https://github.com/MolCrafts/molpy    301
 /molpack    https://github.com/MolCrafts/molpack    301
 /molpack/   https://github.com/MolCrafts/molpack    301
 /molpack/*  https://github.com/MolCrafts/molpack    301
