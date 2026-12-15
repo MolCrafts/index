@@ -1,11 +1,13 @@
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { GITHUB_ORG_HREF } from "../lib/home/data";
 import { useLocalizedEcosystem } from "../lib/i18n/catalogCopy";
 import { useChromeCopy } from "../lib/i18n/chromeCopy";
+import { useLocale } from "../lib/i18n/LocaleProvider";
+import { PILOT_COPY, PILOT_PATH } from "../lib/pilot";
 import { BRAND_GRADIENT_TEXT } from "../lib/styleTokens";
 import { TYPE_BODY, TYPE_LABEL } from "../lib/typeStyles";
 import { cn } from "../lib/utils";
@@ -15,23 +17,13 @@ import { LocaleToggle } from "./LocaleToggle";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "./ui/button";
 
-export const Navbar = () => {
+export const Navbar = ({ isHome, isPilot }: { isHome: boolean; isPilot: boolean }) => {
   const chrome = useChromeCopy();
+  const { locale } = useLocale();
   const ecosystemCategories = useLocalizedEcosystem();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
-  const [currentPath, setCurrentPath] = useState(
-    typeof window !== "undefined" ? window.location.pathname : "/",
-  );
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    const handleLocationChange = () => {
-      setCurrentPath(window.location.pathname);
-    };
-    window.addEventListener("popstate", handleLocationChange);
-    return () => window.removeEventListener("popstate", handleLocationChange);
-  }, []);
 
   const handleMouseEnter = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -44,9 +36,7 @@ export const Navbar = () => {
     }, 300);
   };
 
-  const isHome = currentPath === "/" || currentPath === "";
-
-  if (isHome) {
+  if (isHome || isPilot) {
     return (
       <motion.header
         className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
@@ -56,14 +46,22 @@ export const Navbar = () => {
       >
         <div className="pointer-events-auto mx-auto flex h-14 w-full max-w-[90rem] items-center justify-between rounded-full border border-white/10 bg-[hsl(var(--background)/0.72)] px-3 font-brand shadow-nav backdrop-blur-xl [font-optical-sizing:auto] sm:px-4 md:w-[calc(100%-2rem)]">
           <a
-            href="#hero"
+            href={isHome ? "#hero" : "/"}
             className="flex items-center gap-2.5 no-underline outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <LogoIcon className="!h-9 !w-9" />
+            <LogoIcon className="hidden !h-9 !w-9 min-[24rem]:block" />
             <BrandName className="font-display text-xl font-semibold" />
           </a>
 
           <div className="flex items-center gap-1">
+            <a
+              href={PILOT_PATH}
+              aria-current={isPilot ? "page" : undefined}
+              aria-label={PILOT_COPY[locale].name}
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-sm font-medium hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {PILOT_COPY[locale].nav}
+            </a>
             <LocaleToggle compact />
             <ModeToggle />
             <Button asChild variant="ghost" size="icon" className="ghost">

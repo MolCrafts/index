@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ecosystemCategories } from "../src/lib/ecosystem.ts";
 import { HOME_DESCRIPTION, en as homeCopy } from "../src/lib/home/copy/en.ts";
+import { PILOT_COPY, PILOT_PATH } from "../src/lib/pilot.ts";
 
 /**
  * Writes `/llms.txt` with the homepage positioning, product tasks and source links.
@@ -48,6 +49,7 @@ export const generateLlmsTxt = (distDir: string) => {
     "## Links",
     "",
     `- Site: ${SITE}/`,
+    `- ${PILOT_COPY.en.name}: ${SITE}${PILOT_PATH}`,
     "- Docs: https://docs.molcrafts.org/",
     "- Source: https://github.com/MolCrafts",
     "- Contact: hello@molcrafts.org",

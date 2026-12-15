@@ -1,8 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { en as homeCopy } from "../src/lib/home/copy/en.ts";
 import { APPLICATIONS } from "../src/lib/home/data.ts";
+import { PILOT_COPY, PILOT_PATH } from "../src/lib/pilot.ts";
+import { Pilot } from "../src/pages/Pilot.tsx";
 import { type OgRoute, routes } from "./og-meta.ts";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -39,8 +43,7 @@ const setLang = (html: string, lang: string) =>
     : html.replace(/<html([^>]*)>/i, `<html$1 lang="${lang}">`);
 
 /**
- * Cloudflare Pages serves `/` as the only marketing route. Product paths 301 to
- * GitHub via `public/_redirects`. The homepage canonical keeps the trailing slash.
+ * Marketing routes use trailing slashes. Product paths 301 to GitHub via `public/_redirects`.
  */
 const canonicalUrl = (routePath: string) =>
   routePath === "/" ? `${SITE}/` : `${SITE}${routePath.replace(/\/$/, "")}/`;
@@ -72,6 +75,7 @@ const rootContent = () => {
     `<h1>${escapeHtml(homeCopy.brandHero.title)}</h1>`,
     `<p>${escapeHtml(`${homeCopy.brandHero.kicker} ${homeCopy.brandHero.subtitle}`)}</p>`,
     `<p><a href="/#applications">${escapeHtml(homeCopy.hero.primaryCta)}</a></p>`,
+    `<p><a href="${PILOT_PATH}">${escapeHtml(PILOT_COPY.en.name)}</a></p>`,
     `<h2>${escapeHtml(homeCopy.approach.title)}</h2>`,
     `<p>${escapeHtml(homeCopy.approach.lead)}</p>`,
     `<div>${homeCopy.approach.strata.map((s) => `<span><strong>${escapeHtml(s.title)}</strong>: ${escapeHtml(s.detail)}</span>`).join(" ")}</div>`,
@@ -104,11 +108,16 @@ const rootContent = () => {
   return `<main>${parts.join("")}</main>`;
 };
 
-const setRootContent = (html: string) =>
-  html.replace(
-    /(<div id="root"[^>]*>)(\s*)(<\/div>)/i,
-    (_m, open, _ws, close) => `${open}${rootContent()}${close}`,
-  );
+const setRootContent = (html: string, route: OgRoute) =>
+  html.replace(/(<div id="root"[^>]*>)(\s*)(<\/div>)/i, (_m, open, _ws, close) => {
+    const content =
+      route.path === PILOT_PATH
+        ? renderToStaticMarkup(
+            createElement("main", null, createElement(Pilot, { copy: PILOT_COPY.en })),
+          )
+        : rootContent();
+    return `${open}${content}${close}`;
+  });
 
 const buildHtml = (shell: string, route: OgRoute) => {
   const url = canonicalUrl(route.path);
@@ -117,7 +126,7 @@ const buildHtml = (shell: string, route: OgRoute) => {
   let html = shell;
   html = setLang(html, "en");
   html = setCanonical(html, url);
-  html = setRootContent(html);
+  html = setRootContent(html, route);
   html = replaceTitle(html, route.ogTitle);
   html = replaceMeta(html, { attr: "name", key: "description" }, route.ogDescription);
   html = replaceMeta(html, { attr: "property", key: "og:title" }, route.ogTitle);

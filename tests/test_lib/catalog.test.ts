@@ -90,8 +90,8 @@ describe("catalog integrity", () => {
     expect(hrefs).toEqual([...new Set(hrefs)]);
   });
 
-  it("does not prerender product marketing pages", () => {
-    expect(ogRoutes.map((r) => r.slug)).toEqual(["index"]);
+  it("prerenders the homepage and formulation pilot, leaving product slugs as redirects", () => {
+    expect(ogRoutes.map((r) => r.path)).toEqual(["/", "/pilot/"]);
     expect(read("src/App.tsx")).not.toMatch(/Landing/);
     expect(read("src/pages/index.ts")).not.toMatch(/Landing/);
   });

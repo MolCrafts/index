@@ -5,9 +5,8 @@
 
 molcrafts-index is the source of <https://molcrafts.org>, the MolCrafts
 website. It is a single-page application written in TypeScript with React,
-styled with Tailwind CSS and built by Rsbuild into static files. The site has
-one page, the homepage, and no server runtime; it is served by Cloudflare
-Pages.
+styled with Tailwind CSS and built by Rsbuild into static files. Cloudflare
+Pages serves the homepage and the formulation pilot page.
 
 The website exists to state what MolCrafts builds and how to work with it, for
 two readers: researchers in molecular and materials R&D who need to see what
@@ -100,6 +99,7 @@ repository:
 - Routes
   - `/`: The homepage, a sequence of seven screens: hero, about, solutions,
     assist, applications, collaboration and trust
+  - `/pilot/`: The formulation pilot scope, prior areas of work and email contact
   - `/<product-slug>`: A redirect to the project's GitHub repository, for the
     thirteen slugs in `PRODUCT_SLUGS`; applied by Cloudflare Pages from
     `_redirects` and repeated by the client-side router
