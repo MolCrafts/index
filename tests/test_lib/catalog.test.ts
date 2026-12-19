@@ -7,7 +7,7 @@ import { APPLICATIONS, applicationHref, applicationStatus, resolveHomeHash } fro
 import { localizeStatus } from "@/lib/i18n/catalogCopy";
 import { PACKAGE_INSTALL, packageGithubHref } from "@/lib/packages";
 import { PRODUCT_ACCENTS } from "@/lib/productAccents";
-import { PRODUCT_SLUGS } from "@/lib/routes";
+import { FEATURED_LINKS, PRODUCT_SLUGS } from "@/lib/routes";
 import { routes as ogRoutes } from "../../scripts/og-meta";
 
 /**
@@ -30,7 +30,13 @@ describe("product catalog registration", () => {
     });
 
     it(`${slug} is listed in the public catalog, or kept off it on purpose`, () => {
-      if (slug === "molcfg" || slug === "mollog" || slug === "molrec" || slug === "molexp") {
+      if (
+        slug === "molcfg" ||
+        slug === "mollog" ||
+        slug === "molrec" ||
+        slug === "molexp" ||
+        slug === "molrs"
+      ) {
         expect(ecosystemItems.some((item) => item.href.endsWith(`/${slug}`))).toBe(false);
         return;
       }
@@ -43,6 +49,20 @@ describe("product catalog registration", () => {
       expect(redirects).toContain(packageGithubHref(slug));
     });
   }
+});
+
+describe("retired product slugs", () => {
+  it("sends molrs to molpy, the project that holds the Rust core", () => {
+    expect(packageGithubHref("molrs")).toBe(packageGithubHref("molpy"));
+    expect(read("public/_redirects")).not.toContain("MolCrafts/molrs");
+    expect(ecosystemItems.map((item) => item.title)).not.toContain("MolRs");
+    expect(FEATURED_LINKS.map((link) => link.label)).not.toContain("MolRs");
+  });
+
+  it("sends molexp to molab, its current name", () => {
+    expect(packageGithubHref("molexp")).toBe(packageGithubHref("molab"));
+    expect(read("public/_redirects")).not.toContain("MolCrafts/molexp");
+  });
 });
 
 describe("catalog integrity", () => {
@@ -70,8 +90,8 @@ describe("catalog integrity", () => {
     expect(hrefs).toEqual([...new Set(hrefs)]);
   });
 
-  it("does not prerender product marketing pages", () => {
-    expect(ogRoutes.map((r) => r.slug)).toEqual(["index"]);
+  it("prerenders the homepage and formulation pilot, leaving product slugs as redirects", () => {
+    expect(ogRoutes.map((r) => r.path)).toEqual(["/", "/pilot/"]);
     expect(read("src/App.tsx")).not.toMatch(/Landing/);
     expect(read("src/pages/index.ts")).not.toMatch(/Landing/);
   });

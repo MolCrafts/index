@@ -34,6 +34,5 @@ export const FEATURED_LINKS = [
   { href: packageGithubHref("molpy"), label: "MolPy", external: true },
   { href: packageGithubHref("atomiverse"), label: "Atomiverse", external: true },
   { href: packageGithubHref("molvis"), label: "MolVis", external: true },
-  { href: packageGithubHref("molrs"), label: "MolRs", external: true },
   { href: "https://docs.molcrafts.org/", label: "Docs", external: true },
 ] as const;

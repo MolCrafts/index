@@ -4,9 +4,9 @@
   "author": {
     "name": "Roy Kid",
     "email": "lijichen365@gmail.com",
-    "url": "https://github.com/molcrafts/landing"
+    "url": "https://github.com/MolCrafts/index"
   },
-  "license": "MIT",
+  "license": "BSD-3-Clause",
   "keywords": [
     "molcrafts",
     "landing-page",

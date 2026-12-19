@@ -32,7 +32,6 @@ const ITEMS: Readonly<Record<Exclude<Locale, "en">, Readonly<Record<string, Cata
     MolVis: { role: "结构查看", description: zh.projects.items.molvis.description },
     MolPlot: { role: "研究绘图", description: "绘制用于探索和分享研究结果的图表" },
     Atomiverse: { role: "分子模拟", description: zh.projects.items.atomiverse.description },
-    MolRs: { role: "分子数据", description: "读取和处理分子结构与计算结果" },
     MolQ: { role: "任务管理", description: zh.projects.items.molq.description },
     Tack: { role: "AI 研究辅助", description: zh.projects.items.tack.description },
     MolHub: { role: "数据集访问", description: "下载基准数据集，上传自己的数据" },
@@ -53,10 +52,6 @@ const ITEMS: Readonly<Record<Exclude<Locale, "en">, Readonly<Record<string, Cata
     Atomiverse: {
       role: "molekylsimulering",
       description: sv.projects.items.atomiverse.description,
-    },
-    MolRs: {
-      role: "molekylära data",
-      description: "Läs och bearbeta molekylstrukturer och resultat",
     },
     MolQ: { role: "jobbhantering", description: sv.projects.items.molq.description },
     Tack: { role: "AI-forskningsstöd", description: sv.projects.items.tack.description },

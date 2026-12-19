@@ -6,6 +6,9 @@ import { type StepRow, steppedLine } from "@/lib/home/art/steps";
 import { useHomeCopy } from "@/lib/home/copy";
 import { PARTICIPATE_PATHS } from "@/lib/home/data";
 import { HOME_BODY, HOME_CONTAINER, HOME_H2_STATEMENT, HOME_H3, HOME_LEAD } from "@/lib/home/stage";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { PILOT_COPY, PILOT_PATH } from "@/lib/pilot";
+import { HOME_TEXT_LINK } from "@/lib/styleTokens";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { cn } from "@/lib/utils";
 import { StepLine } from "../art/StepLine";
@@ -132,6 +135,7 @@ function CollaborationSteps() {
  */
 export function ParticipateSection() {
   const { participate } = useHomeCopy();
+  const { locale } = useLocale();
   return (
     <HomeSection id="collaboration">
       <SectionMarker sectionId="collaboration" />
@@ -151,9 +155,14 @@ export function ParticipateSection() {
           delay={0.32}
           className="mt-10 grid gap-6 md:grid-cols-2 md:items-end md:gap-12 lg:mt-12"
         >
-          <p className={cn(HOME_LEAD, "max-w-sm text-balance md:text-xl")}>
-            {participate.supporting}
-          </p>
+          <div>
+            <p className={cn(HOME_LEAD, "max-w-sm text-balance md:text-xl")}>
+              {participate.supporting}
+            </p>
+            <a href={PILOT_PATH} className={cn(HOME_TEXT_LINK, "gap-2")}>
+              {PILOT_COPY[locale].name} <span aria-hidden="true">→</span>
+            </a>
+          </div>
           <div className="md:text-right">
             <p aria-hidden="true" className={cn(HOME_H2_STATEMENT, "md:ml-auto")}>
               {participate.title.accent}

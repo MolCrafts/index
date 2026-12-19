@@ -1,19 +1,25 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Footer } from "./components/Footer";
+import { HomeFooter } from "./components/home/HomeFooter";
 import { HomePage } from "./components/home/HomePage";
 import { Navbar } from "./components/Navbar";
 import { SEOSchema } from "./components/SEOSchema";
 import { trackPageView } from "./lib/analytics";
+import { useLocale } from "./lib/i18n/LocaleProvider";
 import { packageGithubHref } from "./lib/packages";
+import { PILOT_COPY, PILOT_PATH } from "./lib/pilot";
 import { pathProductSlug } from "./lib/routes";
 import { PAGE_ATMOSPHERE } from "./lib/styleTokens";
 import { cn } from "./lib/utils";
 import { NotFound } from "./pages";
+import { Pilot } from "./pages/Pilot";
 
 function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
   const [isLoading, setIsLoading] = useState(true);
+  const { locale } = useLocale();
+  const isPilot = currentPath === PILOT_PATH || `${currentPath}/` === PILOT_PATH;
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 400);
@@ -43,6 +49,9 @@ function App() {
       if (anchor?.href?.startsWith(window.location.origin) && !anchor.target) {
         const url = new URL(anchor.href);
 
+        // Load the pilot's prerendered document and share metadata on a page change.
+        if (isPilot || url.pathname === PILOT_PATH) return;
+
         if (url.pathname === window.location.pathname && url.hash) {
           return;
         }
@@ -63,7 +72,7 @@ function App() {
 
     document.addEventListener("click", handleLinkClick);
     return () => document.removeEventListener("click", handleLinkClick);
-  }, [currentPath]);
+  }, [currentPath, isPilot]);
 
   const isHome = currentPath === "/" || currentPath === "";
   const retiredSlug = pathProductSlug(currentPath);
@@ -77,6 +86,7 @@ function App() {
     if (isHome) {
       return <HomePage />;
     }
+    if (isPilot) return <Pilot copy={PILOT_COPY[locale]} />;
 
     if (retiredSlug) {
       return null;
@@ -111,9 +121,9 @@ function App() {
               isHome ? "min-h-screen min-w-0 bg-background text-foreground" : "min-h-screen",
             )}
           >
-            <Navbar />
+            <Navbar isHome={isHome} isPilot={isPilot} />
             <main className={isHome ? "min-w-0 flex-1" : "flex-grow"}>{renderContent()}</main>
-            {!isHome && <Footer />}
+            {isPilot ? <HomeFooter /> : !isHome && <Footer />}
           </motion.div>
         )}
       </AnimatePresence>

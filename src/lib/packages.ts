@@ -31,7 +31,12 @@ export function packageGithubHref(slug: string): string {
 
 export const PACKAGE_INSTALL: Record<string, PackageInstall> = {
   molpy: { command: "pip install molcrafts-molpy", repo: "molpy" },
-  molrs: { command: "pip install molcrafts-molrs", repo: "molrs" },
+  /** The Rust core of MolPy, kept in the molpy repository. Old `/molrs` links still resolve. */
+  molrs: {
+    command: null,
+    note: "Part of MolPy.",
+    repo: "molpy",
+  },
   molpack: { command: "pip install molcrafts-molpack", repo: "molpack" },
   molq: { command: "pip install molcrafts-molq", repo: "molq" },
   molcfg: { command: "pip install molcrafts-molcfg", repo: "molcfg" },
