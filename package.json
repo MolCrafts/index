@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "latest",
-    "@fontsource/dm-sans": "latest",
+    "@fontsource/dm-sans": "^5",
     "@fontsource/jetbrains-mono": "latest",
     "@radix-ui/react-dialog": "latest",
     "@radix-ui/react-dropdown-menu": "latest",
