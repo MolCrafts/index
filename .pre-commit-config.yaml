@@ -1,13 +1,33 @@
+# On commit: the staged files. On push: the pushed files, then the checks of
+# .github/ci.toml that the push affects. master tests everything.
+
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit, pre-push]
+
 repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ['--maxkb=1024']
+      - id: check-merge-conflict
+
   - repo: local
     hooks:
+      # The files of `npm run lint`.
       - id: biome
-        name: biome
-        entry: npm run lint
+        name: biome check
+        entry: biome check --files-ignore-unknown=true --no-errors-on-unmatched
+        language: node
+        additional_dependencies: ["@biomejs/biome@2.6.12"]
+        files: ^(src|scripts)/
+
+      - id: molci
+        name: molci push
+        entry: molci push
         language: system
         pass_filenames: false
-      - id: typecheck
-        name: typecheck
-        entry: npm run typecheck
-        language: system
-        pass_filenames: false
+        always_run: true
+        verbose: true
+        stages: [pre-push]
