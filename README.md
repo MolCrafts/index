@@ -5,7 +5,7 @@ This document is the engineering map for maintainers and coding agents.
 
 ## Requirements
 
-- Node.js 22 (see `.node-version`)
+- Node.js 26 (see `.node-version`)
 - npm
 
 The repository intentionally does not commit `package-lock.json`; use
@@ -103,9 +103,9 @@ uv tool install "molcrafts-ci @ git+https://github.com/MolCrafts/molcrafts-ci@v1
 uvx pre-commit install
 ```
 
-A commit runs Biome on its own files. A push runs the typecheck and the tests.
-`master` also runs the production build, including all post-build generators;
-a pull request from a fork gets the push checks. The checks are listed in
+A commit runs Biome on its own files. A push runs every check of
+`.github/ci.toml` that it can break, to the end. GitHub repeats all of them on
+Linux, for a pull request into `master` or from a fork. The checks are listed in
 `.github/ci.toml`, and the scheme is described in
 [molcrafts-ci](https://github.com/MolCrafts/molcrafts-ci/blob/dev/docs/ci.md).
 
