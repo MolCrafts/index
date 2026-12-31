@@ -1,0 +1,14 @@
+# The checks of this repository: MolCrafts/molcrafts-ci/docs/ci.md.
+[tools]
+node = "26"
+
+# No lockfile is committed (see .gitignore), hence `npm install`.
+[check.test]
+run = ["npm install", "npm run typecheck", "npm test"]
+
+# The production site, with every post-build generator.
+[check.build]
+run = ["npm install", "npm run build"]
+
+[check.lint]
+run = "uvx pre-commit run --all-files --show-diff-on-failure"
