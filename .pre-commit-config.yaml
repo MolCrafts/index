@@ -1,5 +1,5 @@
-# On commit: the staged files. On push: the pushed files, then the checks of
-# .github/ci.toml that the push affects. master tests everything.
+# On commit: the staged files. On push: the pushed files, then every check of
+# .github/ci.toml that the push can break. GitHub repeats them.
 
 default_install_hook_types: [pre-commit, pre-push]
 default_stages: [pre-commit, pre-push]
@@ -12,6 +12,19 @@ repos:
       - id: check-added-large-files
         args: ['--maxkb=1024']
       - id: check-merge-conflict
+      - id: check-toml
+      - id: check-json
+        # Comments are allowed in this one.
+        exclude: ^tsconfig[^/]*\.json$
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: detect-private-key
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
 
   - repo: local
     hooks:
@@ -20,9 +33,10 @@ repos:
         name: biome check
         entry: biome check --files-ignore-unknown=true --no-errors-on-unmatched
         language: node
+        # Unpinned, pre-commit installs a prerelease of Node that it cannot parse.
+        language_version: "26.15.1"
         additional_dependencies: ["@biomejs/biome@2.6.12"]
         files: ^(src|scripts)/
-
       - id: molci
         name: molci push
         entry: molci push
